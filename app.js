@@ -1614,3 +1614,123 @@ if (copyPixInlineBtn) {
     }, 2400);
   });
 }
+
+// Sistema de Áudio (Web Audio API — zero arquivos externos)
+const SoundEngine = {
+  ctx: null,
+  enabled: true,
+  ambienceTimer: null,
+  ensureContext() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  },
+  playMonitorBeep() {
+    if (!this.enabled) return;
+    const ctx = this.ensureContext();
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.014, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
+  },
+  startAmbience() {
+    if (this.ambienceTimer || !this.enabled) return;
+    this.ensureContext();
+    this.playMonitorBeep();
+    this.ambienceTimer = setInterval(() => {
+      if (this.enabled && !document.hidden) this.playMonitorBeep();
+    }, 1500);
+  },
+  stopAmbience() {
+    if (this.ambienceTimer) {
+      clearInterval(this.ambienceTimer);
+      this.ambienceTimer = null;
+    }
+  },
+  playCorrect() {
+    if (!this.enabled) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6 (alegre/animado)
+    const now = ctx.currentTime;
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      const t = now + i * 0.09;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.11, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.3);
+    });
+  },
+  playWrong() {
+    if (!this.enabled) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const notes = [329.63, 311.13, 277.18]; // E4 D#4 C#4 (descendente/triste)
+    const now = ctx.currentTime;
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      const t = now + i * 0.2;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.1, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.38);
+    });
+  }
+};
+
+// Inicia o som ambiente bem baixinho na primeira interação do usuário
+document.addEventListener('pointerdown', () => {
+  if (SoundEngine.enabled) SoundEngine.startAmbience();
+}, { once: true });
+
+const soundToggleBtn = el('btn-sound-toggle');
+if (soundToggleBtn) {
+  soundToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    SoundEngine.enabled = !SoundEngine.enabled;
+    soundToggleBtn.classList.toggle('muted', !SoundEngine.enabled);
+    soundToggleBtn.setAttribute('aria-pressed', String(SoundEngine.enabled));
+    soundToggleBtn.textContent = SoundEngine.enabled ? '🔊 Som' : '🔇 Mudo';
+    if (SoundEngine.enabled) SoundEngine.startAmbience();
+    else SoundEngine.stopAmbience();
+  });
+}
+
+// Dispara som animado no acerto ou som triste no erro
+const _origHandleClassification = handleClassification;
+handleClassification = function (chosenColor) {
+  const cases = activeCases();
+  const c = cases[state.index];
+  const ok = c && chosenColor === c.correct;
+  const res = _origHandleClassification(chosenColor);
+  if (ok) SoundEngine.playCorrect();
+  else SoundEngine.playWrong();
+  return res;
+};
