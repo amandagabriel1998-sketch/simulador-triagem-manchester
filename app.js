@@ -1227,6 +1227,8 @@ function handleClassification(chosenColor) {
 
   state.results.push({
     name: c.name,
+    complaint: c.complaint,
+    discriminator: c.discriminator,
     correctColor: c.correct,
     chosenColor,
     isCorrect,
@@ -1421,18 +1423,47 @@ if (rfForm) {
       tip = 'Ótimo começo! Foque primeiro nos sinais de risco imediato (via aérea, SpO₂ < 92%, hipotensão, dor intensa e alterações neurológicas) antes de atribuir a pulseira.';
     }
 
-    const missedList = missed.length
-      ? missed.map((m) => m.name + ' (esperada: ' + COLOR_META[m.correctColor].label + ')').join(', ')
-      : 'Nenhum erro — gabarito completo!';
+    const missedText = missed.length
+      ? missed
+          .map((m, i) => {
+            const chosenLbl = m.chosenColor ? COLOR_META[m.chosenColor].label : 'Tempo esgotado';
+            const expectedLbl = COLOR_META[m.correctColor].label;
+            return (
+              (i + 1) + '. ' + m.name + ' (' + (m.complaint || 'Queixa clínica') + ')\n' +
+              '   • Sua escolha: ' + chosenLbl + ' | Esperada: ' + expectedLbl + '\n' +
+              '   • Por quê: ' + (m.discriminator || 'Rever discriminadores clínicos do Protocolo de Manchester.')
+            );
+          })
+          .join('\n\n')
+      : 'Nenhum erro — gabarito completo! Parabéns pelo raciocínio clínico!';
+
+    const missedHtml = missed.length
+      ? '<ul style="margin:6px 0 8px 16px; padding:0;">' +
+        missed
+          .map((m) => {
+            const chosenLbl = m.chosenColor ? COLOR_META[m.chosenColor].label : 'Tempo esgotado';
+            const expectedLbl = COLOR_META[m.correctColor].label;
+            return (
+              '<li style="margin-bottom:8px;">' +
+              '<strong>' + m.name + '</strong> — <em>' + (m.complaint || '') + '</em><br/>' +
+              'Sua escolha: <strong>' + chosenLbl + '</strong> • Esperada: <strong>' + expectedLbl + '</strong><br/>' +
+              '<span><strong>Explicação:</strong> ' + (m.discriminator || 'Rever discriminadores clínicos.') + '</span>' +
+              '</li>'
+            );
+          })
+          .join('') +
+        '</ul>'
+      : '<p style="margin:4px 0;">Nenhum erro — gabarito completo! 🎉</p>';
 
     const subject = encodeURIComponent('Meu resultado — Simulador de Triagem de Manchester (Curso Heros)');
     const body = encodeURIComponent(
       'Olá, ' + userName + '!\n\n' +
       'Pontuação: ' + state.score + ' pts\n' +
-      'Acertos: ' + hits + '/' + total + ' (' + pct + '%)\n' +
-      'Feedback para melhoria: ' + tip + '\n' +
-      'Casos para revisar: ' + missedList + '\n\n' +
-      'Apoie o projeto via Pix: SUA-CHAVE-PIX-AQUI'
+      'Acertos: ' + hits + '/' + total + ' (' + pct + '%)\n\n' +
+      'FEEDBACK GERAL:\n' + tip + '\n\n' +
+      'REVISÃO DETALHADA DOS ERROS:\n' + missedText + '\n\n' +
+      'Apoie o projeto via Pix: 6b5f0742-540c-4895-bf3c-496ab88f7b6d\n' +
+      '(AMANDA GABRIEL PIMENTEL — Site Educacional da Amanda Pimentel)'
     );
 
     const out = el('rf-output');
@@ -1441,7 +1472,7 @@ if (rfForm) {
       '<strong>Feedback gerado para ' + userName + ' (' + userEmail + '):</strong><br/>' +
       'Pontuação: <strong>' + state.score + ' pts</strong> • Acertos: <strong>' + hits + '/' + total + ' (' + pct + '%)</strong><br/>' +
       '<strong>Dica de melhoria:</strong> ' + tip + '<br/>' +
-      '<strong>Revisar:</strong> ' + missedList + '<br/>' +
+      '<strong>Revisão detalhada dos erros:</strong>' + missedHtml +
       '<a href="mailto:' + encodeURIComponent(userEmail) + '?subject=' + subject + '&body=' + body + '">Abrir este relatório no meu aplicativo de e-mail →</a>';
   });
 }
@@ -1450,7 +1481,7 @@ const copyPixResBtn = el('btn-copy-pix-results');
 if (copyPixResBtn) {
   copyPixResBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('SUA-CHAVE-PIX-AQUI');
+      await navigator.clipboard.writeText('6b5f0742-540c-4895-bf3c-496ab88f7b6d');
     } catch (_) {}
     copyPixResBtn.textContent = 'Pix copiado! 💛';
     setTimeout(() => { copyPixResBtn.textContent = 'Copiar Pix'; }, 2200);
