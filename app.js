@@ -1477,3 +1477,66 @@ if (copyPixResBtn) {
     }
   });
 })();
+
+// Protocolos clínicos rápidos na triagem
+const PROTOCOL_INFO = {
+  sepse: {
+    label: 'Sepse',
+    text: 'Protocolo de Sepse aberto: priorizar avaliação médica imediata, monitorização de SSVV, acesso venoso, coleta de lactato/hemoculturas conforme protocolo institucional e preparo de antimicrobiano na 1ª hora.'
+  },
+  iam: {
+    label: 'IAM',
+    text: 'Protocolo de IAM aberto: encaminhar para sala de emergência/monitorização, realizar ECG de 12 derivações em até 10 minutos, acesso venoso periférico e checar contraindicações para antiagregação.'
+  },
+  pneumonia: {
+    label: 'Pneumonia',
+    text: 'Protocolo de Pneumonia aberto: avaliar SpO₂, frequência respiratória e sinais de gravidade (CURB-65/alerta séptico), oxigenoterapia se SpO₂ < 92–94% e sinalizar avaliação médica prioritária.'
+  },
+  violencia_sexual: {
+    label: 'Violência Sexual',
+    text: 'Protocolo de Violência Sexual aberto: acolhimento imediato em sala privativa (sigilo absoluto), avaliar janela < 72h para profilaxia PEP HIV/IST e anticoncepção de emergência, acionar serviço social e realizar notificação compulsória.'
+  }
+};
+
+let activeProtocol = null;
+
+function resetProtocolUI() {
+  activeProtocol = null;
+  document.querySelectorAll('.proto-btn').forEach((b) => b.classList.remove('active'));
+  const st = el('protocol-status');
+  const sum = el('protocol-summary');
+  if (st) st.textContent = 'Nenhum protocolo aberto';
+  if (sum) {
+    sum.hidden = true;
+    sum.textContent = '';
+  }
+}
+
+document.querySelectorAll('.proto-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.proto;
+    if (activeProtocol === key) {
+      resetProtocolUI();
+      return;
+    }
+    activeProtocol = key;
+    document.querySelectorAll('.proto-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.proto === key);
+    });
+    const info = PROTOCOL_INFO[key];
+    const st = el('protocol-status');
+    const sum = el('protocol-summary');
+    if (st) st.textContent = 'Protocolo aberto: ' + info.label;
+    if (sum) {
+      sum.hidden = false;
+      sum.textContent = info.text;
+    }
+  });
+});
+
+// Reset protocol selection whenever a new case is loaded
+const _origLoadCase = loadCase;
+loadCase = function (idx) {
+  resetProtocolUI();
+  return _origLoadCase(idx);
+};

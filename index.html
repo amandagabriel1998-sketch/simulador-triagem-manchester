@@ -242,6 +242,20 @@
 
           <!-- Manchester Wristband Selector -->
           <div class="wristband-dock">
+            <div class="protocol-dock">
+              <div class="dock-header">
+                <span>🚨 Abrir Protocolo</span>
+                <small id="protocol-status">Nenhum protocolo aberto</small>
+              </div>
+              <div id="protocol-buttons" class="protocol-buttons" role="group" aria-label="Abrir protocolo clínico">
+                <button type="button" class="proto-btn" data-proto="sepse">Sepse</button>
+                <button type="button" class="proto-btn" data-proto="iam">IAM</button>
+                <button type="button" class="proto-btn" data-proto="pneumonia">Pneumonia</button>
+                <button type="button" class="proto-btn" data-proto="violencia_sexual">Violência Sexual</button>
+              </div>
+              <div id="protocol-summary" class="protocol-summary" hidden></div>
+            </div>
+
             <div class="dock-header">
               <span>Atribuir Pulseira de Manchester</span>
               <small id="dock-hint">Clique na cor correta</small>

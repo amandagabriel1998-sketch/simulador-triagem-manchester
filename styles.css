@@ -1280,3 +1280,58 @@ input, textarea, code, .pix-key {
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* Abrir Protocolo */
+.protocol-dock {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.protocol-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .protocol-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.proto-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.proto-btn:hover {
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
+
+.proto-btn.active {
+  background: var(--brand-yellow);
+  color: var(--text-strong);
+  border-color: var(--text);
+  box-shadow: 0 3px 10px rgba(5, 10, 48, 0.12);
+}
+
+.protocol-summary {
+  margin-top: 8px;
+  background: #fef9c3;
+  border-left: 4px solid var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  color: var(--text);
+  line-height: 1.45;
+}
