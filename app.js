@@ -1454,3 +1454,26 @@ if (copyPixResBtn) {
     setTimeout(() => { copyPixResBtn.textContent = 'Copiar Pix'; }, 2200);
   });
 }
+
+// Camada dissuasória de proteção de direitos autorais (Amanda Gabriel — Curso Heros)
+(function () {
+  document.addEventListener('contextmenu', (e) => {
+    if (!e.target.closest('input, textarea')) e.preventDefault();
+  });
+  document.addEventListener('copy', (e) => {
+    if (!e.target.closest('input, textarea, .pix-key')) e.preventDefault();
+  });
+  document.addEventListener('cut', (e) => {
+    if (!e.target.closest('input, textarea')) e.preventDefault();
+  });
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    const blocked =
+      e.key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+      (e.ctrlKey && (key === 'u' || key === 's'));
+    if (blocked) {
+      e.preventDefault();
+    }
+  });
+})();

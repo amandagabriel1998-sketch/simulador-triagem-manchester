@@ -1261,3 +1261,22 @@ body {
   background: #e2e8f0;
   border-color: #cbd5e1;
 }
+
+.copyright-line {
+  max-width: 760px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, code, .pix-key {
+  -webkit-user-select: text;
+  user-select: text;
+}
