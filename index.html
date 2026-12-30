@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KBZF6HCLP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KBZF6HCLP');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulador de Triagem de Manchester — Enfermagem</title>
@@ -366,9 +374,9 @@
           Gostou de treinar por aqui? Esse simulador é feito com muito carinho para ajudar estudantes e profissionais de Enfermagem. Se quiser contribuir com um cafezinho via Pix para manter o site no ar e trazer novos casos clínicos, eu agradeço de coração! 💛
         </p>
         <div class="pix-action">
-          <a href="apoie.html" class="btn-pix" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; padding:8px 16px;">
+          <button type="button" id="btn-toggle-pix" class="btn-pix" aria-expanded="false" aria-controls="pix-expandable" style="padding:8px 16px;">
             ☕ Apoie este projeto
-          </a>
+          </button>
           <a
             href="https://wa.me/5521984276457?text=Ol%C3%A1%20Amanda!%20Tenho%20uma%20sugest%C3%A3o%20de%20melhoria%20para%20o%20Simulador%20de%20Triagem%20de%20Manchester%20(Curso%20Heros):"
             target="_blank"
@@ -377,6 +385,23 @@
           >
             💬 Sugestões no WhatsApp: (21) 98427-6457
           </a>
+        </div>
+
+        <div id="pix-expandable" class="pix-expandable" aria-hidden="true">
+          <div class="pix-expandable-inner">
+            <div class="pix-qr-box">
+              <img src="pix-qrcode.png" alt="QR Code Pix — Amanda Gabriel Pimentel" class="pix-qr-img" />
+            </div>
+            <p class="pix-key-label">Chave Aleatória Pix</p>
+            <code id="pix-key-inline" class="pix-key mono pix-key-inline">6b5f0742-540c-4895-bf3c-496ab88f7b6d</code>
+            <p class="pix-meta">
+              <strong>Favorecida:</strong> AMANDA GABRIEL PIMENTEL<br/>
+              <strong>Identificação:</strong> Site Educacional da Amanda Pimentel
+            </p>
+            <button type="button" id="btn-copy-pix-inline" class="btn-primary" style="padding:10px 20px; font-size:0.86rem;">
+              Copiar Chave Pix
+            </button>
+          </div>
         </div>
       </div>
 

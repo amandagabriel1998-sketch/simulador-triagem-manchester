@@ -1553,3 +1553,30 @@ if (backHomeBtn) {
     el('screen-start').hidden = false;
   });
 }
+
+// Expansão vertical do card pix-support-card
+const togglePixBtn = el('btn-toggle-pix');
+const pixExpandable = el('pix-expandable');
+if (togglePixBtn && pixExpandable) {
+  const supportCard = togglePixBtn.closest('.pix-support-card');
+  togglePixBtn.addEventListener('click', () => {
+    const isExpanded = supportCard.classList.toggle('expanded');
+    togglePixBtn.setAttribute('aria-expanded', String(isExpanded));
+    pixExpandable.setAttribute('aria-hidden', String(!isExpanded));
+    togglePixBtn.textContent = isExpanded ? '✕ Fechar Pix' : '☕ Apoie este projeto';
+  });
+}
+
+const copyPixInlineBtn = el('btn-copy-pix-inline');
+if (copyPixInlineBtn) {
+  copyPixInlineBtn.addEventListener('click', async () => {
+    const key = el('pix-key-inline').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(key);
+    } catch (_) {}
+    copyPixInlineBtn.textContent = 'Chave Pix copiada! 💛';
+    setTimeout(() => {
+      copyPixInlineBtn.textContent = 'Copiar Chave Pix';
+    }, 2400);
+  });
+}
