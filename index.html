@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Triagem de Manchester — Enfermagem</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7d101' stroke='%23050a30' stroke-width='4'/%3E%3Cpath d='M28 16h8v12h12v8H36v12h-8V36H16v-8h12z' fill='%23050a30'/%3E%3C/svg%3E" />
+  <meta name="description" content="Mini-game interativo de Classificação de Risco pelo Protocolo de Manchester com pacientes, sinais vitais, chat em balão, prontuário eletrônico e condutas de enfermagem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">+</div>
+        <div>
+          <h1 class="brand-title">Simulador de Triagem de Manchester</h1>
+          <p class="brand-subtitle">Classificação de Risco &amp; Condutas de Enfermagem • Curso Heros</p>
+        </div>
+      </div>
+
+      <div id="hud-stats" class="hud-stats" hidden>
+        <div class="hud-pill">
+          <span class="hud-label">Área</span>
+          <span id="hud-specialty" class="hud-value">Geral</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Nível</span>
+          <span id="hud-level" class="hud-value mono">N1</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Paciente</span>
+          <span id="hud-progress" class="hud-value mono">1 / 6</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Pontos</span>
+          <span id="hud-score" class="hud-value mono">0</span>
+        </div>
+        <div class="hud-pill hud-timer" id="hud-timer-box">
+          <span class="hud-label">Relógio</span>
+          <span id="hud-timer" class="hud-value mono">45s</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <main id="screen-start" class="start-screen">
+      <div class="start-card">
+        <span class="eyebrow">CURSO HEROS • PROTOCOLO DE MANCHESTER</span>
+        <h2>Você assume o plantão da sala de classificação de risco.</h2>
+        <p class="start-lead">
+          Siga os passos abaixo para treinar seu raciocínio clínico. Conforme você avança de nível, o relógio fica mais curto e as pistas automáticas diminuem!
+        </p>
+
+        <ol class="steps-strip" aria-label="Como jogar">
+          <li><strong>1.</strong> Marque os setores que deseja treinar</li>
+          <li><strong>2.</strong> Converse no chat, leia o prontuário e marque as condutas</li>
+          <li><strong>3.</strong> Atribua a pulseira correta antes do relógio zerar</li>
+        </ol>
+
+        <div class="sector-header">
+          <strong>Selecione os setores do seu plantão:</strong>
+          <button type="button" id="btn-select-all" class="btn-link">Marcar todos</button>
+        </div>
+
+        <div id="specialty-grid" class="specialty-grid" role="group" aria-label="Marque os setores para treinar">
+          <label class="spec-card active">
+            <input type="checkbox" class="spec-check" value="adulto" checked />
+            <span class="spec-icon" aria-hidden="true">🏥</span>
+            <strong>Adulto / Geral</strong>
+            <small>2+ casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="obstetricia" />
+            <span class="spec-icon" aria-hidden="true">🤰</span>
+            <strong>Obstetrícia</strong>
+            <small>4 casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="cardiaca" />
+            <span class="spec-icon" aria-hidden="true">❤️</span>
+            <strong>Cardíaca</strong>
+            <small>2 casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="neurologica" />
+            <span class="spec-icon" aria-hidden="true">⚡</span>
+            <strong>Neurológica</strong>
+            <small>2 casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="idoso" />
+            <span class="spec-icon" aria-hidden="true">👴</span>
+            <strong>Idoso</strong>
+            <small>4 casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="pediatria" />
+            <span class="spec-icon" aria-hidden="true">🧒</span>
+            <strong>Pediatria</strong>
+            <small>4 casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="saude_familia" />
+            <span class="spec-icon" aria-hidden="true">🏡</span>
+            <strong>Saúde da Família</strong>
+            <small>2 casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="trauma_violencia" />
+            <span class="spec-icon" aria-hidden="true">🚨</span>
+            <strong>Trauma &amp; Violência</strong>
+            <small>22 casos</small>
+          </label>
+          <label class="spec-card">
+            <input type="checkbox" class="spec-check" value="psiquiatria" />
+            <span class="spec-icon" aria-hidden="true">🧠</span>
+            <strong>Psiquiatria</strong>
+            <small>9 casos</small>
+          </label>
+        </div>
+
+        <div class="protocol-legend" aria-label="Cores do Protocolo de Manchester">
+          <div class="legend-item">
+            <span class="swatch swatch-red"></span>
+            <div><strong>Vermelha</strong><small>Emergência • 0 min</small></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-orange"></span>
+            <div><strong>Laranja</strong><small>Muito Urgente • 10 min</small></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-yellow"></span>
+            <div><strong>Amarela</strong><small>Urgente • 60 min</small></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-green"></span>
+            <div><strong>Verde</strong><small>Pouco Urgente • 120 min</small></div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-blue"></span>
+            <div><strong>Azul</strong><small>Não Urgente • 240 min</small></div>
+          </div>
+        </div>
+
+        <div class="start-actions">
+          <label class="marathon-toggle" for="input-patient-count">
+            <span>Quantidade de pacientes (mínimo 5):</span>
+            <input type="number" id="input-patient-count" min="5" max="200" value="5" class="count-input mono" />
+          </label>
+          <button id="btn-start" class="btn-primary">Iniciar Plantão — Nível 1 (5 pacientes)</button>
+          <p class="start-note">3 min por paciente • Nível 1: com alertas • Nível 2: sem alertas • Nível 3: modo sênior.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Game Screen -->
+    <main id="screen-game" class="game-layout" hidden>
+      <!-- Left Column: Patient Room + Speech Bubble Chat -->
+      <section class="room-panel" aria-label="Sala de triagem e paciente">
+        <div class="room-header">
+          <div>
+            <span class="room-tag">SALA 02 • CLASSIFICAÇÃO</span>
+            <h2 id="patient-name" class="patient-name">Carlos Eduardo, 58 anos</h2>
+          </div>
+          <div id="patient-arrival" class="arrival-chip">Chegada há 1 min</div>
+        </div>
+
+        <div class="patient-stage">
+          <div id="patient-avatar" class="patient-avatar" aria-label="Retrato ilustrado do paciente"></div>
+          <div class="chat-column">
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+            <div class="chat-prompts">
+              <span class="prompt-label">Perguntar ao paciente:</span>
+              <div id="chat-questions" class="question-chips"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Nurse's PC Monitor -->
+      <section class="pc-panel" aria-label="Computador do enfermeiro">
+        <div class="pc-bezel">
+          <div class="pc-titlebar">
+            <div class="pc-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="pc-app-name">Prontuário Eletrônico — PEP Triagem v2.4</span>
+            <span class="pc-status">ONLINE</span>
+          </div>
+
+          <div class="pc-tabs" role="tablist" aria-label="Seções do prontuário">
+            <button role="tab" aria-selected="true" class="pc-tab active" data-tab="vitals" id="tab-vitals">
+              📋 Quadro Clínico
+            </button>
+            <button role="tab" aria-selected="false" class="pc-tab" data-tab="conduct" id="tab-conduct">
+              Condutas de Enfermagem (<span id="conduct-count">0</span>)
+            </button>
+          </div>
+
+          <div class="pc-screen">
+            <!-- Tab: Quadro Clínico (Unificado: Sinais Vitais + Histórico + Exame Físico) -->
+            <div id="panel-vitals" class="tab-content active" role="tabpanel" aria-labelledby="tab-vitals">
+              <div class="chief-complaint-box">
+                <span class="box-label">QUEIXA PRINCIPAL / FLUXOGRAMA</span>
+                <p id="chief-complaint-text">Dor torácica opressiva</p>
+              </div>
+              <div id="vitals-grid" class="vitals-grid"></div>
+              <div class="vitals-quick-history">
+                <div class="quick-info-card">
+                  <span class="box-label">ALERGIAS</span>
+                  <p id="hist-allergies"></p>
+                </div>
+                <div class="quick-info-card">
+                  <span class="box-label">DOENÇAS CRÔNICAS / COMORBIDADES</span>
+                  <p id="hist-comorbidities"></p>
+                </div>
+              </div>
+              <div class="history-grid">
+                <div class="info-card">
+                  <h3>Medicações em Uso</h3>
+                  <p id="hist-meds"></p>
+                </div>
+                <div class="info-card">
+                  <h3>Início &amp; Evolução</h3>
+                  <p id="hist-onset"></p>
+                </div>
+              </div>
+              <div class="info-card full-width" style="margin-bottom:10px;">
+                <h3>Exame Físico Rápido (Enfermagem)</h3>
+                <p id="hist-exam"></p>
+              </div>
+              <div id="clinical-flags" class="clinical-flags"></div>
+            </div>
+
+            <!-- Tab: Conduct -->
+            <div id="panel-conduct" class="tab-content" role="tabpanel" aria-labelledby="tab-conduct" hidden>
+              <p class="conduct-intro">
+                Selecione as condutas iniciais de enfermagem (incluindo solicitação de exames conforme protocolo institucional) antes de classificar o paciente (+20 pts por acerto de conduta):
+              </p>
+              <div id="conduct-list" class="conduct-list"></div>
+            </div>
+          </div>
+
+          <!-- Manchester Wristband Selector -->
+          <div class="wristband-dock">
+            <div class="dock-header">
+              <span>Atribuir Pulseira de Manchester</span>
+              <small id="dock-hint">Clique na cor correta</small>
+            </div>
+            <div id="wristband-buttons" class="wristband-buttons">
+              <button class="band-btn band-red" data-color="vermelha">
+                <span class="band-dot"></span>
+                <strong>Vermelha</strong>
+                <small>0 min</small>
+              </button>
+              <button class="band-btn band-orange" data-color="laranja">
+                <span class="band-dot"></span>
+                <strong>Laranja</strong>
+                <small>10 min</small>
+              </button>
+              <button class="band-btn band-yellow" data-color="amarela">
+                <span class="band-dot"></span>
+                <strong>Amarela</strong>
+                <small>60 min</small>
+              </button>
+              <button class="band-btn band-green" data-color="verde">
+                <span class="band-dot"></span>
+                <strong>Verde</strong>
+                <small>120 min</small>
+              </button>
+              <button class="band-btn band-blue" data-color="azul">
+                <span class="band-dot"></span>
+                <strong>Azul</strong>
+                <small>240 min</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+        <div id="fb-badge" class="fb-badge">CORRETO</div>
+        <h2 id="fb-title" class="fb-title">Classificação Adequada!</h2>
+        <p id="fb-summary" class="fb-summary"></p>
+
+        <div class="fb-details">
+          <div class="fb-box">
+            <span class="box-label">DISCRIMINADOR / JUSTIFICATIVA</span>
+            <p id="fb-rationale"></p>
+          </div>
+          <div class="fb-box">
+            <span class="box-label">CONDUTA DE ENFERMAGEM ESPERADA</span>
+            <ul id="fb-conducts" class="fb-list"></ul>
+          </div>
+        </div>
+
+        <button id="btn-next" class="btn-primary">Próximo Paciente →</button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <main id="screen-results" class="results-screen" hidden>
+      <div class="results-card">
+        <span class="eyebrow">PLANTÃO ENCERRADO</span>
+        <h2 id="results-headline">Bom trabalho na triagem!</h2>
+        <div class="results-metrics">
+          <div class="metric">
+            <span class="metric-label">Pontuação Final</span>
+            <strong id="res-score" class="mono">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Acertos de Pulseira</span>
+            <strong id="res-accuracy" class="mono">0/6</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Tempo Médio</span>
+            <strong id="res-time" class="mono">0s</strong>
+          </div>
+        </div>
+
+        <div id="results-review" class="results-review"></div>
+
+        <!-- Feedback personalizado por Nome e E-mail -->
+        <section class="results-feedback-box" aria-label="Receber pontuação e feedback">
+          <span class="pix-badge">📩 Seu relatório personalizado</span>
+          <h3>Receba sua pontuação e dicas de melhoria</h3>
+          <p class="rf-lead">Informe seu nome e e-mail para gerar seu feedback personalizado deste plantão:</p>
+          <form id="form-results-feedback" class="rf-form">
+            <input type="text" id="rf-name" placeholder="Seu nome completo" required />
+            <input type="email" id="rf-email" placeholder="seu.email@exemplo.com" required />
+            <button type="submit" class="btn-primary">Gerar Feedback</button>
+          </form>
+          <div id="rf-output" class="rf-output" hidden></div>
+        </section>
+
+        <div class="results-actions">
+          <button id="btn-next-level" class="btn-primary">Avançar de Nível →</button>
+          <button id="btn-restart" class="btn-secondary">Repetir Nível</button>
+          <button id="btn-menu" class="btn-secondary">Trocar Área</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Attribution -->
+    <footer class="app-footer">
+      <div class="pix-support-card">
+        <span class="pix-badge">☕ Apoie este projeto</span>
+        <p class="pix-text">
+          Gostou de treinar por aqui? Esse simulador é feito com muito carinho para ajudar estudantes e profissionais de Enfermagem. Se quiser contribuir com um cafezinho via Pix para manter o site no ar e trazer novos casos clínicos, eu agradeço de coração! 💛
+        </p>
+        <div class="pix-action">
+          <code id="pix-key" class="pix-key mono">SUA-CHAVE-PIX-AQUI</code>
+          <button type="button" id="btn-copy-pix" class="btn-pix">Copiar Pix</button>
+          <a
+            href="https://wa.me/5521984276457?text=Ol%C3%A1%20Amanda!%20Tenho%20uma%20sugest%C3%A3o%20de%20melhoria%20para%20o%20Simulador%20de%20Triagem%20de%20Manchester%20(Curso%20Heros):"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >
+            💬 Sugestões no WhatsApp: (21) 98427-6457
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-brand">
+        <img
+          src="https://media.canva.com/v2/image-resize/format:JPG/height:53/quality:75/uri:ifs%3A%2F%2FM%2Fb1587275eca74da097bc6cc46f8bb7c7/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAABenESC4kojENsH6TuYxxW7ElQpww7C6HPI4p1W0WtLb&amp;exp=1798653735&amp;nc=T&amp;osig=AAAAAAAAAAAAAAAAAAAAAPK7_oJFuAoi9u0Oyomi0UciYNrgQIaewPQDbCs6tmif&amp;signer=media-rpc&amp;token=AAIAAU0AIGIxNTg3Mjc1ZWNhNzRkYTA5N2JjNmNjNDZmOGJiN2M3AAAAAAGiyB3wWIj4HFz9Y2HDPVoMhjja7lbGENPhJm7VfqT4ZGpOtq2p&amp;x-canva-quality=thumbnail"
+          alt="Logo do Kit de Marca — Curso Heros"
+          class="footer-logo"
+        />
+        <div>
+          <strong>Desenvolvido por Amanda Gabriel • Curso Heros</strong>
+          <small>Projeto educativo de Enfermagem</small>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="cases-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
