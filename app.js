@@ -1337,6 +1337,7 @@ function startGame(targetLevel = state.level) {
   el('screen-game').hidden = false;
   el('hud-stats').hidden = false;
   loadCase(0);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // Multi-select checkboxes
@@ -1361,6 +1362,7 @@ el('btn-menu').addEventListener('click', () => {
   el('screen-results').hidden = true;
   el('hud-stats').hidden = true;
   el('screen-start').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 el('btn-next').addEventListener('click', () => {
   el('feedback-modal').hidden = true;
@@ -1551,6 +1553,7 @@ if (backHomeBtn) {
     el('screen-results').hidden = true;
     el('hud-stats').hidden = true;
     el('screen-start').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 

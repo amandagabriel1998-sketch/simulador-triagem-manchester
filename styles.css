@@ -1417,3 +1417,198 @@ input, textarea, code, .pix-key {
   line-height: 1.45;
   margin-bottom: 4px;
 }
+
+/* Compact Mobile Adaptation */
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 10px 10px 24px;
+  }
+  .topbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+    border-radius: 9px;
+  }
+  .brand-title {
+    font-size: 1rem;
+  }
+  .brand-subtitle {
+    font-size: 0.72rem;
+  }
+  .hud-stats {
+    gap: 5px;
+    width: 100%;
+  }
+  .hud-pill {
+    padding: 4px 8px;
+    min-width: 56px;
+    border-radius: 8px;
+    flex: 1 1 auto;
+  }
+  .hud-label {
+    font-size: 0.58rem;
+  }
+  .hud-value {
+    font-size: 0.78rem;
+  }
+  .btn-back-home {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    border-radius: 8px;
+    width: 100%;
+  }
+  .start-card, .results-card {
+    padding: 18px 14px;
+    border-radius: 14px;
+  }
+  .start-card h2, .results-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+  .start-lead {
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+  }
+  .steps-strip li {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+  .specialty-grid {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .spec-card {
+    padding: 6px 10px 6px 8px;
+    gap: 6px;
+  }
+  .spec-check {
+    width: 15px;
+    height: 15px;
+  }
+  .spec-check::after {
+    width: 4px;
+    height: 7px;
+  }
+  .spec-card strong {
+    font-size: 0.74rem;
+  }
+  .protocol-legend {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .legend-item {
+    padding: 6px 8px;
+    gap: 7px;
+  }
+  .swatch {
+    width: 10px;
+    height: 26px;
+  }
+  .legend-item strong {
+    font-size: 0.74rem;
+  }
+  .legend-item small {
+    font-size: 0.64rem;
+  }
+  .marathon-toggle {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .marathon-toggle .count-input {
+    width: 58px;
+    padding: 4px 6px;
+    font-size: 0.82rem;
+  }
+  .btn-primary {
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    border-radius: 8px;
+    width: 100%;
+  }
+  .btn-secondary {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+    flex: 1 1 auto;
+  }
+  .room-panel {
+    padding: 12px;
+  }
+  .patient-name {
+    font-size: 1.05rem;
+  }
+  .patient-avatar {
+    max-width: 136px;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+  .chat-messages {
+    min-height: 130px;
+    max-height: 210px;
+    padding: 8px;
+  }
+  .bubble {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+  .q-chip {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+  }
+  .pc-bezel {
+    padding: 6px;
+    border-radius: 12px;
+  }
+  .pc-tab {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
+  .pc-screen {
+    padding: 10px;
+  }
+  .vital-card {
+    padding: 6px 8px;
+  }
+  .vital-value {
+    font-size: 0.84rem;
+  }
+  .proto-btn {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    border-radius: 7px;
+  }
+  .wristband-dock {
+    padding: 10px;
+  }
+  .wristband-buttons {
+    gap: 6px;
+  }
+  .band-btn {
+    padding: 7px 6px;
+    border-radius: 8px;
+  }
+  .band-btn strong {
+    font-size: 0.74rem;
+  }
+  .band-btn small {
+    font-size: 0.62rem;
+  }
+  .pix-support-card {
+    padding: 12px;
+  }
+  .pix-text {
+    font-size: 0.76rem;
+    margin-bottom: 10px;
+  }
+  .btn-pix, .btn-whatsapp {
+    padding: 6px 10px !important;
+    font-size: 0.72rem;
+    border-radius: 7px;
+  }
+}
