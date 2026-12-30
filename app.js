@@ -1540,3 +1540,16 @@ loadCase = function (idx) {
   resetProtocolUI();
   return _origLoadCase(idx);
 };
+
+const backHomeBtn = el('btn-back-home');
+if (backHomeBtn) {
+  backHomeBtn.addEventListener('click', () => {
+    clearInterval(state.intervalId);
+    if (typeof resetProtocolUI === 'function') resetProtocolUI();
+    el('feedback-modal').hidden = true;
+    el('screen-game').hidden = true;
+    el('screen-results').hidden = true;
+    el('hud-stats').hidden = true;
+    el('screen-start').hidden = false;
+  });
+}

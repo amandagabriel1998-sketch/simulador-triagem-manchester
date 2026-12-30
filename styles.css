@@ -1335,3 +1335,23 @@ input, textarea, code, .pix-key {
   color: var(--text);
   line-height: 1.45;
 }
+
+.btn-back-home {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--text);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  align-self: stretch;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-back-home:hover {
+  background: var(--brand-yellow);
+  transform: translateY(-1px);
+}
