@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apoie este Projeto — Simulador de Triagem de Manchester | Curso Heros</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7d101' stroke='%23050a30' stroke-width='4'/%3E%3Cpath d='M28 16h8v12h12v8H36v12h-8V36H16v-8h12z' fill='%23050a30'/%3E%3C/svg%3E" />
+  <meta name="author" content="Amanda Gabriel — Curso Heros" />
+  <meta name="copyright" content="© 2026 Amanda Gabriel — Curso Heros. Todos os direitos reservados." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .support-page {
+      max-width: 560px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .support-card {
+      background: #ffffff;
+      border: 2px solid #050a30;
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(5, 10, 48, 0.08);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #050a30;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    .qr-frame {
+      width: 240px;
+      height: 240px;
+      margin: 18px auto;
+      border: 2px dashed #cbd5e8;
+      border-radius: 14px;
+      background: #f4f6fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .qr-placeholder-text {
+      font-size: 0.8rem;
+      color: #334155;
+      font-weight: 600;
+    }
+    .key-box {
+      background: #eef2fa;
+      border: 1.5px solid #cbd5e8;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      word-break: break-all;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #050a30;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .support-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="support-page">
+    <a href="index.html" class="back-link">← Voltar ao Simulador</a>
+
+    <section class="support-card">
+      <span class="pix-badge">☕ Apoie este projeto</span>
+      <h1 style="font-size:1.5rem; margin-bottom:10px; color:#050a30;">Obrigado por estudar com o Curso Heros!</h1>
+      <p class="pix-text" style="margin-bottom:12px;">
+        Este simulador é feito com muito carinho por <strong>Amanda Gabriel</strong> para ajudar estudantes e profissionais de Enfermagem. Qualquer contribuição via Pix ajuda a manter o site no ar e trazer novos casos clínicos. 💛
+      </p>
+
+      <div class="qr-frame" id="qr-container">
+        <img
+          id="pix-qr-img"
+          src="pix-qrcode.png"
+          alt="QR Code Pix — Amanda Gabriel / Curso Heros"
+          onerror="this.style.display='none'; document.getElementById('qr-fallback').style.display='block';"
+        />
+        <span id="qr-fallback" class="qr-placeholder-text" style="display:none;">
+          QR Code Pix em breve<br/>
+          <small style="font-weight:400;">(envie a imagem pix-qrcode.png para exibir aqui)</small>
+        </span>
+      </div>
+
+      <p style="font-size:0.78rem; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.05em;">
+        Chave Aleatória Pix
+      </p>
+      <div id="pix-key-value" class="key-box mono">SUA-CHAVE-ALEATORIA-PIX-AQUI</div>
+
+      <div class="support-actions">
+        <button type="button" id="btn-copy-key" class="btn-primary" style="width:100%; max-width:300px;">
+          Copiar Chave Pix
+        </button>
+        <a
+          href="https://wa.me/5521984276457?text=Ol%C3%A1%20Amanda!%20Tenho%20uma%20sugest%C3%A3o%20de%20melhoria%20para%20o%20Simulador%20de%20Triagem%20de%20Manchester%20(Curso%20Heros):"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp"
+          style="width:100%; max-width:300px; justify-content:center; padding:10px 14px;"
+        >
+          💬 Sugestões no WhatsApp: (21) 98427-6457
+        </a>
+      </div>
+
+      <p class="copyright-line" style="margin-top:20px;">
+        © 2026 Amanda Gabriel • Curso Heros — Todos os direitos reservados.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('btn-copy-key');
+    const keyEl = document.getElementById('pix-key-value');
+    btn.addEventListener('click', async () => {
+      const text = keyEl.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {}
+      btn.textContent = 'Chave Pix copiada! 💛';
+      setTimeout(() => {
+        btn.textContent = 'Copiar Chave Pix';
+      }, 2400);
+    });
+  </script>
+</body>
+</html>
