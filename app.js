@@ -1425,18 +1425,11 @@ if (rfForm) {
 
     const subject = encodeURIComponent('Meu resultado — Simulador de Triagem de Manchester (Curso Heros)');
     const body = encodeURIComponent(
-      'Olá, ' + userName + '!
-
-' +
-      'Pontuação: ' + state.score + ' pts
-' +
-      'Acertos: ' + hits + '/' + total + ' (' + pct + '%)
-' +
-      'Feedback para melhoria: ' + tip + '
-' +
-      'Casos para revisar: ' + missedList + '
-
-' +
+      'Olá, ' + userName + '!\n\n' +
+      'Pontuação: ' + state.score + ' pts\n' +
+      'Acertos: ' + hits + '/' + total + ' (' + pct + '%)\n' +
+      'Feedback para melhoria: ' + tip + '\n' +
+      'Casos para revisar: ' + missedList + '\n\n' +
       'Apoie o projeto via Pix: SUA-CHAVE-PIX-AQUI'
     );
 
